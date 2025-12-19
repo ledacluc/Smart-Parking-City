@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt Chỗ - Parking Smart</title>
+    <link rel="stylesheet" href="../assets/css/design-system.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/reservation.css">
+</head>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt Chỗ - Parking Smart</title>
+    <link rel="stylesheet" href="../assets/css/design-system.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/reservation.css">
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <img src="../assets/img/logo.jpg" alt="HULA" style="height:56px; border-radius:8px; margin-right:8px;"> Parking Smart
+        </div>
+        <ul class="navbar-nav">
+            <li><a href="../main/index.html">Trang Chủ</a></li>
+            <li><a href="../Parking_Finder/index.html">Tìm Bãi</a></li>
+            <li><a href="#">Đặt Chỗ</a></li>
+            <li><a href="../auth/login/index.html">Đăng Xuất</a></li>
+        </ul>
+    </nav>
+
+    <div class="container-reservation">
+        <!-- PARKING SLOTS SECTION -->
+        <div class="parking-slots">
+            <div class="slots-title">🅿️ Chọn Chỗ Đỗ Xe</div>
+
+            <div class="slots-legend">
+                <div class="legend-item">
+                    <div class="legend-box available">✓</div>
+                    <span>Còn Trống</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box occupied">✕</div>
+                    <span>Đã Được Đặt</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box selected">✓</div>
+                    <span>Chọn Của Bạn</span>
+                </div>
+            </div>
+
+            <div class="slots-grid">
+                <div class="slot available">A1</div>
+                <div class="slot available">A2</div>
+                <div class="slot occupied">A3</div>
+                <div class="slot available">A4</div>
+                <div class="slot available">A5</div>
+                <div class="slot available">B1</div>
+                <div class="slot occupied">B2</div>
+                <div class="slot available">B3</div>
+                <div class="slot available">B4</div>
+                <div class="slot available">B5</div>
+                <div class="slot available">C1</div>
+                <div class="slot available">C2</div>
+                <div class="slot available">C3</div>
+                <div class="slot occupied">C4</div>
+                <div class="slot available">C5</div>
+                <div class="slot available">D1</div>
+                <div class="slot available">D2</div>
+                <div class="slot occupied">D3</div>
+                <div class="slot available">D4</div>
+                <div class="slot available">D5</div>
+            </div>
+        </div>
+
+        <!-- RESERVATION LAYOUT -->
+        <div class="reservation-layout">
+            <!-- LOT DETAILS -->
+            <div class="lot-details">
+                <div class="lot-image">🅿️</div>
+                <div class="lot-info">
+                    <div class="lot-name">Bãi Trung Tâm Sài Gòn</div>
+                    <div class="lot-location">
+                        <i class="fas fa-map-marker-alt"></i> 123 Lê Lợi, Quận 1
+                    </div>
+
+                    <div class="lot-stats-row">
+                        <div class="stat">
+                            <span class="stat-label">Chỗ Còn Trống</span>
+                            <span class="stat-value">45/200</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Giá Theo Giờ</span>
+                            <span class="stat-value">15.000 ₫</span>
+                        </div>
+                    </div>
+
+                    <div class="lot-amenities">
+                        <div class="amenity">
+                            <i class="fas fa-cctv"></i> Camera 24/7
+                        </div>
+                        <div class="amenity">
+                            <i class="fas fa-shield-alt"></i> An Toàn
+                        </div>
+                        <div class="amenity">
+                            <i class="fas fa-charging-station"></i> Sạc Điện
+                        </div>
+                        <div class="amenity">
+                            <i class="fas fa-star"></i> 4.5 Sao
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESERVATION FORM -->
+            <div class="reservation-form">
+                <div class="form-title">📝 Thông Tin Đặt Chỗ</div>
+
+                <div class="form-info">
+                    <div class="form-info-title">⚠️ Chỗ Được Chọn</div>
+                    <div class="form-info-text" id="selectedSlot">Chưa chọn chỗ</div>
+                </div>
+
+                <form id="reservationForm">
+                    <div class="form-group">
+                        <label class="form-label">Tên Xe</label>
+                        <input type="text" class="form-input" id="carName" placeholder="VD: Honda Civic" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Biển Kiểm Soát</label>
+                        <input type="text" class="form-input" id="licensePlate" placeholder="VD: 51A-12345" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Loại Xe</label>
+                        <select class="form-select" id="vehicleType" required>
+                            <option>Chọn loại xe...</option>
+                            <option>Ô Tô 4 Chỗ</option>
+                            <option>Ô Tô 7 Chỗ</option>
+                            <option>Xe Tải Nhỏ</option>
+                        </select>
+                    </div>
+
+                    <div class="date-time-group">
+                        <div class="form-group">
+                            <label class="form-label">Ngày Vào</label>
+                            <input type="date" class="form-input" id="checkInDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Giờ Vào</label>
+                            <input type="time" class="form-input" id="checkInTime" value="09:00" required>
+                        </div>
+                    </div>
+
+                    <div class="date-time-group">
+                        <div class="form-group">
+                            <label class="form-label">Ngày Ra</label>
+                            <input type="date" class="form-input" id="checkOutDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Giờ Ra</label>
+                            <input type="time" class="form-input" id="checkOutTime" value="12:00" required>
+                        </div>
+                    </div>
+
+                    <!-- PRICE SUMMARY -->
+                    <div class="price-summary">
+                        <div class="price-row">
+                            <span>Thời gian đặt:</span>
+                            <span id="priceDuration">3 giờ</span>
+                        </div>
+                        <div class="price-row">
+                            <span>Giá/giờ:</span>
+                            <span id="pricePerHour"><strong>15.000 ₫</strong></span>
+                        </div>
+                        <div class="price-row">
+                            <span>Phí hệ thống (5%):</span>
+                            <span id="priceFee"><strong>2.250 ₫</strong></span>
+                        </div>
+                        <div class="price-total">
+                            <span>Tổng Cộng:</span>
+                            <span id="priceTotal" class="amount">47.250 ₫</span>
+                        </div>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="btn-book">
+                            <i class="fas fa-check-circle"></i> Xác Nhận Đặt Chỗ
+                        </button>
+                        <button type="reset" class="btn-cancel">
+                            <i class="fas fa-times"></i> Hủy
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/shared.js"></script>
+    <script src="../js/reservation.js"></script>
+</body>
+
+</html>

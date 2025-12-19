@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh Toán - Parking Smart</title>
+    <link rel="stylesheet" href="../assets/css/design-system.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/payment.css">
+
+</head>
+
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <img src="../assets/img/logo.jpg" alt="HULA" style="height:80px; border-radius:8px; margin-right:8px;">
+        </div>
+        <ul class="navbar-nav">
+            <li><a href="../main/index.html"><i class="fas fa-home"></i> Trang Chủ</a></li>
+            <li><a href="#"><i class="fas fa-credit-card"></i> Thanh Toán</a></li>
+            <li><a href="../login/index.html"><i class="fas fa-sign-out-alt"></i> Đăng Xuất</a></li>
+        </ul>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="container-payment">
+        <!-- HEADER -->
+        <div class="payment-header">
+            <h1>💳 Thanh Toán</h1>
+            <p>Chọn phương thức thanh toán và hoàn tất giao dịch</p>
+        </div>
+
+        <!-- PAYMENT LAYOUT -->
+        <div class="payment-layout">
+            <!-- LEFT - PAYMENT METHODS -->
+            <div class="payment-methods">
+                <div class="section-header">
+                    <h2>💰 Phương Thức Thanh Toán</h2>
+                </div>
+
+                <div class="method-list">
+                    <!-- CREDIT CARD -->
+                    <label class="payment-method" onclick="selectPaymentMethod('card', this)">
+                        <input type="radio" name="paymentMethod" value="card" checked>
+                        <div class="payment-method-info">
+                            <div class="payment-method-name">💳 Thẻ Tín Dụng</div>
+                            <div class="payment-method-desc">Visa, Mastercard, American Express</div>
+                        </div>
+                        <div class="payment-method-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                    </label>
+
+                    <!-- DEBIT CARD -->
+                    <label class="payment-method" onclick="selectPaymentMethod('debit', this)">
+                        <input type="radio" name="paymentMethod" value="debit">
+                        <div class="payment-method-info">
+                            <div class="payment-method-name">🏦 Thẻ Ghi Nợ</div>
+                            <div class="payment-method-desc">Các ngân hàng nội địa</div>
+                        </div>
+                        <div class="payment-method-icon">
+                            <i class="fas fa-university"></i>
+                        </div>
+                    </label>
+
+                    <!-- E-WALLET -->
+                    <label class="payment-method" onclick="selectPaymentMethod('ewallet', this)">
+                        <input type="radio" name="paymentMethod" value="ewallet">
+                        <div class="payment-method-info">
+                            <div class="payment-method-name">📱 Ví Điện Tử</div>
+                            <div class="payment-method-desc">Momo, ZaloPay, VinID</div>
+                        </div>
+                        <div class="payment-method-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                    </label>
+
+                    <!-- BANK TRANSFER -->
+                    <label class="payment-method" onclick="selectPaymentMethod('transfer', this)">
+                        <input type="radio" name="paymentMethod" value="transfer">
+                        <div class="payment-method-info">
+                            <div class="payment-method-name">💸 Chuyển Khoản Ngân Hàng</div>
+                            <div class="payment-method-desc">Chuyển khoản trực tiếp từ tài khoản</div>
+                        </div>
+                        <div class="payment-method-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                    </label>
+
+                    <!-- CASH -->
+                    <label class="payment-method" onclick="selectPaymentMethod('cash', this)">
+                        <input type="radio" name="paymentMethod" value="cash">
+                        <div class="payment-method-info">
+                            <div class="payment-method-name">💵 Tiền Mặt</div>
+                            <div class="payment-method-desc">Thanh toán tại bãi xe</div>
+                        </div>
+                        <div class="payment-method-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                    </label>
+
+                    <!-- CARD FORM -->
+                    <div class="card-form active" id="cardForm">
+                        <div class="form-group">
+                            <label class="form-label">Tên Chủ Thẻ</label>
+                            <input type="text" class="form-input" placeholder="Nhập tên trên thẻ...">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Số Thẻ</label>
+                            <input type="text" class="form-input" placeholder="XXXX XXXX XXXX XXXX" maxlength="19">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Hạn Hữu Dụng</label>
+                                <input type="text" class="form-input" placeholder="MM/YY" maxlength="5">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">CVV</label>
+                                <input type="text" class="form-input" placeholder="***" maxlength="3">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT - ORDER SUMMARY -->
+            <div class="order-summary">
+                <div class="summary-content">
+                    <div class="summary-title">📋 Chi Tiết Đặt Chỗ</div>
+
+                    <div class="reservation-detail">
+                        <div class="detail-item">
+                            <strong>Bãi Xe:</strong>
+                            <span>Bãi Trung Tâm Sài Gòn</span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Chỗ Đỗ:</strong>
+                            <span>A1</span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Thời Gian:</strong>
+                            <span>3 giờ</span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Xe:</strong>
+                            <span>Honda Civic (51A-12345)</span>
+                        </div>
+                    </div>
+
+                    <div class="price-breakdown">
+                        <div class="price-item">
+                            <span class="label">Giá Cơ Bản (3 × 15.000):</span>
+                            <span class="amount">45.000 ₫</span>
+                        </div>
+                        <div class="price-item">
+                            <span class="label">Phí Dịch Vụ (5%):</span>
+                            <span class="amount">2.250 ₫</span>
+                        </div>
+                        <div class="price-item">
+                            <span class="label">Phí Bảo Hiểm:</span>
+                            <span class="amount">5.000 ₫</span>
+                        </div>
+                        <div class="price-item" style="color: var(--success);">
+                            <span class="label">Giảm Giá (10%):</span>
+                            <span class="amount">-5.225 ₫</span>
+                        </div>
+                    </div>
+
+                    <div class="price-total">
+                        <span>Tổng Cộng:</span>
+                        <span class="amount">47.025 ₫</span>
+                    </div>
+
+                    <div class="discount-applied">
+                        <i class="fas fa-ticket-alt"></i> Mã giảm giá đã áp dụng
+                    </div>
+
+                    <div class="payment-buttons">
+                        <button class="btn-pay" onclick="processPayment()">
+                            <i class="fas fa-check-circle"></i> Thanh Toán Ngay
+                        </button>
+                        <button class="btn-cancel" onclick="goBack()">
+                            <i class="fas fa-arrow-left"></i> Quay Lại
+                        </button>
+                    </div>
+
+                    <div class="security-info">
+                        <i class="fas fa-lock"></i> Giao dịch được bảo mật bằng SSL
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/shared.js"></script>
+    <script src="../js/payment.js"></script>
+</body>
+
+</html>

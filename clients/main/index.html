@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Parking Smart</title>
+    <link rel="stylesheet" href="../assets/css/design-system.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="navbar-brand">
+                <img src="../assets/img/logo.jpg" alt="HULA" style="height:80px; border-radius:8px; margin-right:8px;">
+            </div>
+            <ul class="navbar-nav">
+                <li><a href="index.html">🏠 Trang Chủ</a></li>
+                <li><a href="../parking_finder/index.html">🔍 Tìm Bãi</a></li>
+                <li><a href="../reservation/index.html">📅 Đặt Chỗ</a></li>
+                <li><a href="../notification/index.html">🔔 Thông Báo</a></li>
+                <li><a href="../auth/login/index.html" class="btn-logout">Đăng Xuất</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <div class="hero">
+        <div class="slideshow-container">
+            <!-- SLIDE 1 -->
+            <div class="slide active">
+                <img src="../assets/img/slide1.jpg" alt="Slide 1" class="slide-img">
+                <div class="slide-overlay">
+                    <div class="slide-content">
+                        <h1>🅿️ Tìm Bãi Xe</h1>
+                        <p>Khám phá hàng trăm bãi xe gần bạn với thông tin thực time về tình trạng chỗ trống</p>
+                        <a href="../parking_finder/index.html" class="slide-btn">🔍 Tìm Ngay</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 2 -->
+            <div class="slide">
+                <img src="../assets/img/slide2.jpg" alt="Slide 2" class="slide-img">
+                <div class="slide-overlay">
+                    <div class="slide-content">
+                        <h1>📅 Đặt Chỗ Trước</h1>
+                        <p>Đặt chỗ đỗ xe trước để đảm bảo luôn có chỗ cho bạn mỗi khi cần</p>
+                        <a href="../reservation/index.html" class="slide-btn">📅 Đặt Ngay</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 3 -->
+            <div class="slide">
+                <img src="../assets/img/slide3.jpg" alt="Slide 3" class="slide-img">
+                <div class="slide-overlay">
+                    <div class="slide-content">
+                        <h1>💳 Thanh Toán Dễ Dàng</h1>
+                        <p>Thanh toán trực tuyến nhanh chóng, an toàn với nhiều phương thức linh hoạt</p>
+                        <a href="../payment/index.html" class="slide-btn">💳 Chi Tiết</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DOTS -->
+            <div class="slide-dots">
+                <span class="dot active" onclick="currentSlide(0)"></span>
+                <span class="dot" onclick="currentSlide(1)"></span>
+                <span class="dot" onclick="currentSlide(2)"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- FEATURES SECTION -->
+    <div class="features-section">
+        <div class="section-title">
+            <h2>Các Tính Năng Chính</h2>
+            <p>Quản lý bãi đỗ xe một cách thông minh và hiệu quả</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3>Tìm Bãi Xe</h3>
+                <p>Tìm kiếm các bãi xe gần bạn với tình trạng chỗ trống thực time</p>
+                <a class="btn btn-primary" href="../parking_finder/index.html">Khám Phá →</a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📅</div>
+                <h3>Đặt Chỗ Trước</h3>
+                <p>Đặt chỗ đỗ xe trước để đảm bảo luôn có chỗ cho bạn</p>
+                <a class="btn btn-primary" href="../reservation/index.html">Đặt Ngay →</a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💳</div>
+                <h3>Thanh Toán Dễ Dàng</h3>
+                <p>Thanh toán trực tuyến nhanh chóng với nhiều phương thức</p>
+                <a class="btn btn-primary" href="../payment/index.html">Chi Tiết →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- PARKING LOTS SECTION -->
+    <div class="parking-section">
+        <div class="section-title">
+            <h2>🏢 Bãi Xe Nổi Bật</h2>
+            <p>Các bãi xe chất lượng cao với nhiều tiện ích</p>
+        </div>
+
+        <div class="grid-3">
+            <!-- LOT 1 -->
+            <div class="lot-card fade-in-up">
+                <div class="lot-header">
+                    <h3>Bãi Xe Trung Tâm</h3>
+                    <div class="lot-location">📍 123 Lê Lợi, Quận 1</div>
+                </div>
+                <div class="lot-body">
+                    <div class="lot-info">
+                        <div class="info-item">
+                            <div class="info-label">Chỗ Trống</div>
+                            <div class="info-value">45</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Tổng Chỗ</div>
+                            <div class="info-value">200</div>
+                        </div>
+                    </div>
+                    <div class="lot-status available">✅ Còn Chỗ</div>
+                    <div class="lot-footer">
+                        <button class="btn btn-primary" onclick="viewDetails(1)">👁️ Chi Tiết</button>
+                        <button class="btn btn-secondary" onclick="book(1)">✓ Đặt Chỗ</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LOT 2 -->
+            <div class="lot-card fade-in-up" style="animation-delay: 0.1s">
+                <div class="lot-header">
+                    <h3>Bãi Xe Nguyễn Văn Cừ</h3>
+                    <div class="lot-location">📍 45 Nguyễn Văn Cừ, Quận 5</div>
+                </div>
+                <div class="lot-body">
+                    <div class="lot-info">
+                        <div class="info-item">
+                            <div class="info-label">Chỗ Trống</div>
+                            <div class="info-value">0</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Tổng Chỗ</div>
+                            <div class="info-value">120</div>
+                        </div>
+                    </div>
+                    <div class="lot-status full">❌ Hết Chỗ</div>
+                    <div class="lot-footer">
+                        <button class="btn btn-primary" onclick="viewDetails(2)">👁️ Chi Tiết</button>
+                        <button class="btn btn-secondary" disabled style="opacity: 0.5;">✓ Đặt Chỗ</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LOT 3 -->
+            <div class="lot-card fade-in-up" style="animation-delay: 0.2s">
+                <div class="lot-header">
+                    <h3>Bãi Xe Bệnh Viện 115</h3>
+                    <div class="lot-location">📍 527 Sư Vạn Hạnh, Quận 10</div>
+                </div>
+                <div class="lot-body">
+                    <div class="lot-info">
+                        <div class="info-item">
+                            <div class="info-label">Chỗ Trống</div>
+                            <div class="info-value">85</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Tổng Chỗ</div>
+                            <div class="info-value">300</div>
+                        </div>
+                    </div>
+                    <div class="lot-status available">✅ Còn Chỗ</div>
+                    <div class="lot-footer">
+                        <button class="btn btn-primary" onclick="viewDetails(3)">👁️ Chi Tiết</button>
+                        <button class="btn btn-secondary" onclick="book(3)">✓ Đặt Chỗ</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <img src="../assets/img/logo.jpg" alt="HULA" style="height:80px; border-radius:8px; margin-right:8px;">
+                <p>Ứng dụng quản lý bãi đỗ xe thông minh, giúp bạn tìm và đặt chỗ dễ dàng.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Liên Kết Nhanh</h4>
+                <ul>
+                    <li><a href="#">Trang Chủ</a></li>
+                    <li><a href="#">Tìm Bãi Xe</a></li>
+                    <li><a href="#">Đặt Chỗ</a></li>
+                    <li><a href="#">Liên Hệ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Hỗ Trợ</h4>
+                <ul>
+                    <li><a href="#">Câu Hỏi Thường Gặp</a></li>
+                    <li><a href="#">Hướng Dẫn Sử Dụng</a></li>
+                    <li><a href="#">Điều Khoản Dịch Vụ</a></li>
+                    <li><a href="#">Chính Sách Bảo Mật</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2025 Parking Smart - Giải pháp thông minh cho việc đỗ xe | Phiên bản 1.0</div>
+    </footer>
+
+    <script src="../assets/js/shared.js"></script>
+    <script src="../js/dashboard.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thông Báo - Parking Smart</title>
+    <link rel="stylesheet" href="../assets/css/design-system.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/notification.css">
+
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <img src="../assets/img/logo.jpg" alt="HULA" style="height:80px; border-radius:8px; margin-right:8px;">
+        </div>
+        <ul class="navbar-nav">
+            <li><a href="../main/index.html"><i class="fas fa-home"></i> Trang Chủ</a></li>
+            <li><a href="#"><i class="fas fa-bell"></i> Thông Báo</a></li>
+            <li><a href="../login/index.html"><i class="fas fa-sign-out-alt"></i> Đăng Xuất</a></li>
+        </ul>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="container-notification">
+        <!-- HEADER -->
+        <div class="notification-header">
+            <div class="notification-title">
+                <h1>🔔 Thông Báo</h1>
+            </div>
+            <div class="notification-actions">
+                <button class="btn-small btn-read-all" onclick="markAllAsRead()">
+                    <i class="fas fa-check-double"></i> Đánh Dấu Là Đã Đọc
+                </button>
+                <button class="btn-small btn-clear" onclick="clearNotifications()">
+                    <i class="fas fa-trash"></i> Xóa Hết
+                </button>
+            </div>
+        </div>
+
+        <!-- FILTER TABS -->
+        <div class="filter-tabs">
+            <button class="filter-tab active" onclick="filterNotifications('all')">
+                <i class="fas fa-list"></i> Tất Cả (8)
+            </button>
+            <button class="filter-tab" onclick="filterNotifications('unread')">
+                <i class="fas fa-star"></i> Chưa Đọc (3)
+            </button>
+            <button class="filter-tab" onclick="filterNotifications('booking')">
+                <i class="fas fa-calendar-check"></i> Đặt Chỗ (2)
+            </button>
+            <button class="filter-tab" onclick="filterNotifications('payment')">
+                <i class="fas fa-credit-card"></i> Thanh Toán (2)
+            </button>
+            <button class="filter-tab" onclick="filterNotifications('warning')">
+                <i class="fas fa-exclamation-triangle"></i> Cảnh Báo (1)
+            </button>
+        </div>
+
+        <!-- NOTIFICATION LIST -->
+        <div class="notification-list" id="notificationList">
+            <!-- UNREAD - BOOKING SUCCESS -->
+            <div class="notification-item unread" data-type="booking">
+                <div class="notification-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="notification-content">
+                    <div class="notification-header-row">
+                        <div class="notification-title">✅ Đặt Chỗ Thành Công</div>
+                        <div class="notification-time">10 phút trước</div>
+                    </div>
+                    <div class="notification-message">
+                        Bạn đã đặt chỗ tại bãi "Bãi Trung Tâm Sài Gòn" - Chỗ A1, thời gian 3 giờ từ 09:00 đến 12:00 hôm nay. Chi phí: 47.250₫
+                    </div>
+                    <div class="notification-badge success">Booking</div>
+                    <div class="notification-actions">
+                        <a href="#" class="action-link">
+                            <i class="fas fa-eye"></i> Xem Chi Tiết
+                        </a>
+                        <a href="#" class="action-link">
+                            <i class="fas fa-receipt"></i> Biên Nhận
+                        </a>
+                    </div>
+                </div>
+                <div class="unread-dot"></div>
+            </div>
+
+            <!-- UNREAD - PAYMENT REMINDER -->
+            <div class="notification-item unread" data-type="payment">
+                <div class="notification-icon">
+                    <i class="fas fa-credit-card"></i>
+                </div>
+                <div class="notification-content">
+                    <div class="notification-header-row">
+                        <div class="notification-title">💳 Nhắc Nhở Thanh Toán</div>
+                        <div class="notification-time">1 giờ trước</div>
+                    </div>
+                    <div class="notification-message">
+                        Bạn có hóa đơn chưa thanh toán từ ngày hôm qua. Vui lòng thanh toán trong 24 giờ để tránh phí phạt.
+                    </div>
+                    <div class="notification-badge warning">Payment</div>
+                    <div class="notification-actions">
+                        <a href="#" class="action-link">
+                            <i class="fas fa-credit-card"></i> Thanh Toán Ngay
+                        </a>
+                    </div>
+                </div>
+                <div class="unread-dot"></div>
+            </div>
+
+            <!-- UNREAD - TIME WARNING -->
+            <div class="notification-item unread" data-type="warning">
+                <div class="notification-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="notification-content">
+                    <div class="notification-header-row">
+                        <div class="notification-title">⏰ Cảnh Báo Thời Gian</div>
+                        <div class="notification-time">30 phút trước</div>
+                    </div>
+                    <div class="notification-message">
+                        Thời gian đặt chỗ của bạn sẽ hết trong 30 phút nữa (tại chỗ A1, bãi Trung Tâm). Hãy thanh toán hoặc gia hạn để tránh phí phạt.
+                    </div>
+                    <div class="notification-badge danger">Warning</div>
+                    <div class="notification-actions">
+                        <a href="#" class="action-link">
+                            <i class="fas fa-calendar-check"></i> Gia Hạn
+                        </a>
+                        <a href="#" class="action-link">
+                            <i class="fas fa-times"></i> Hủy Bỏ
+                        </a>
+                    </div>
+                </div>
+                <div class="unread-dot"></div>
+            </div>
+
+            <!-- READ - BOOKING CANCELLED -->
+            <div class="notification-item success" data-type="booking">
+                <div class="notification-icon">
+                    <i class="fas fa-times-circle"></i>
+                </div>
+                <div class="notification-content">
+                    <div class="notification-header-row">
+                        <div class="notification-title">❌ Đặt Chỗ Đã Hủy</div>
+                        <div class="notification-time">2 ngày trước</div>
+                    </div>
+                    <div class="notification-message">
+                        Đặt chỗ của bạn tại bãi "Bãi Bệnh Viện 115" - Chỗ B3 đã được hủy thành công. Tiền cọc sẽ hoàn lại trong 24 giờ.
+                    </div>
+                    <div class="notification-badge">Booking</div>
+                </div>
+            </div>
+
+            <!-- READ - PAYMENT SUCCESS -->
+            <div class="notification-item success" data-type="payment">
+                <div class="notification-icon">
+                    <i class="fas fa-check"></i>
+                </div>
+                <div class="notification-content">
+                    <div class="notification-header-row">
+                        <div class="notification-title">✅ Thanh Toán Thành Công</div>
+                        <div class="notification-time">3 ngày trước</div>
+                    </div>
+                    <div class="notification-message">
+                        Thanh toán 52.500₫ cho đặt chỗ tại bãi "Bãi Trường Chinh" đã được xác nhận. Giao dịch ID: TXN123456
+                    </div>
+                    <div class="notification-badge success">Payment</div>
+                    <div class="notification-actions">
+                        <a href="#" class="action-link">
+                            <i class="fas fa-download"></i> Tải Hóa Đơn
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- READ - ACCOUNT INFO -->
+            <div class="notification-item" data-type="info">
+                <div class="notification-icon">
+                    <i class="fas fa-info-circle"></i>
+                </div>
+                <div class="notification-content">
+                    <div class="notification-header-row">
+                        <div class="notification-title">ℹ️ Thông Tin Tài Khoản</div>
+                        <div class="notification-time">1 tuần trước</div>
+                    </div>
+                    <div class="notification-message">
+                        Thành công kích hoạt gói thành viên VIP. Bạn sẽ nhận được 20% giảm giá cho tất cả các đặt chỗ trong 3 tháng tới.
+                    </div>
+                    <div class="notification-badge">Account</div>
+                </div>
+            </div>
+
+            <!-- READ - PROMOTION -->
+            <div class="notification-item" data-type="promotion">
+                <div class="notification-icon">
+                    <i class="fas fa-tag"></i>
+                </div>
+                <div class="notification-content">
+                    <div class="notification-header-row">
+                        <div class="notification-title">🎉 Khuyến Mãi Mới</div>
+                        <div class="notification-time">2 tuần trước</div>
+                    </div>
+                    <div class="notification-message">
+                        Khuyến mãi cuối tuần: Đặt chỗ từ thứ 6 đến chủ nhật sẽ được giảm giá 15%. Không tính phí dịch vụ cho tất cả giao dịch.
+                    </div>
+                    <div class="notification-badge">Promotion</div>
+                    <div class="notification-actions">
+                        <a href="#" class="action-link">
+                            <i class="fas fa-hand-holding-heart"></i> Áp Dụng Ngay
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- READ - SYSTEM MAINTENANCE -->
+            <div class="notification-item warning" data-type="warning">
+                <div class="notification-icon">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <div class="notification-content">
+                    <div class="notification-header-row">
+                        <div class="notification-title">🔧 Bảo Trì Hệ Thống</div>
+                        <div class="notification-time">3 tuần trước</div>
+                    </div>
+                    <div class="notification-message">
+                        Parking Smart sẽ bảo trì hệ thống vào ngày 25/01 từ 2:00 AM - 5:00 AM để cải thiện hiệu suất. Xin lỗi vì sự bất tiện.
+                    </div>
+                    <div class="notification-badge warning">System</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/shared.js"></script>
+    <script src="../js/notification.js"></script>
+</body>
+
+</html>
+
+</body>
+
+</html>

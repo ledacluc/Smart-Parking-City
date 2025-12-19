@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh toán - Bãi đậu xe thông minh</title>
+    <link rel="stylesheet" href="/demo-parking-smart/clients/shared/css/style.css">
+    <link rel="stylesheet" href="../payment/css/payment.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="bg-mask-vertical"></div>
+    <nav class="menu">
+        <ul>
+            <li><a href="../Main_UI/main.html"><i class="fa-solid fa-house"></i> Trang chủ</a></li>
+            <li><a href="#"><i class="fa-solid fa-circle-info"></i> Giới thiệu</a></li>
+            <li><a href="#"><i class="fa-solid fa-phone"></i> Liên hệ</a></li>
+            <li><a href="../notification/notification.html"><i class="fa-solid fa-bell"></i> Thông báo</a></li>
+            <li><a href="#"><i class="fa-solid fa-user"></i> Tài khoản</a></li>
+        </ul>
+    </nav>
+    <div class="payment-container">
+        <div class="logo"><img src="images/logo.png" alt=""></div>
+        <h2>Thanh toán dịch vụ</h2>
+        <section>
+            <h3>Thông tin đặt chỗ</h3>
+            <p id="info"></p>
+        </section>
+        <section>
+            <h3>Thời gian đậu</h3>
+            <input type="number" id="parkingTime" min="1" placeholder="Số giờ">
+            <button id="updatePrice"> <strong>Cập nhật giá tiền</strong></button>
+            <p id="priceDisplay">Chưa tính toán</p>
+        </section>
+        <section id="paymentMethods" style="display:none;">
+            <h3>Phương thức thanh toán</h3>
+            <div class="methods-row">
+                <div class="method" data-method="bank">
+                    <img src="images/bank.png" alt="Ngân hàng">
+                    <p>Ngân hàng</p>
+                </div>
+                <div class="method" data-method="momo">
+                    <img src="images/momo.png" alt="MoMo">
+                    <p>MoMo</p>
+                </div>
+                <div class="method" data-method="zalo">
+                    <img src="images/Logo-ZaloPay-Square.webp" alt="ZaloPay">
+                    <p>ZaloPay</p>
+                </div>
+            </div>
+        </section>
+        <button id="payBtn" disabled>
+            Thanh toán  
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+
+    <script src="/demo-parking-smart/clients/shared/js/app.js"></script>
+    <script src="payment.js"></script>
+</body>
+
+</html>

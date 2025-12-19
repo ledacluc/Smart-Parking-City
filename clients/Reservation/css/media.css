@@ -1,0 +1,61 @@
+/* Màn hình <= 1024px (Tablet ngang) */
+
+@media (max-width: 1024px) {
+    .menu {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        padding: 10px 0;
+        background: var(--accent);
+        z-index: 999;
+    }
+    .menu ul {
+        display: flex;
+        justify-content: space-around;
+    }
+    .menu a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        font-size: 14px;
+        gap: 4px;
+    }
+    .menu i {
+        font-size: 18px;
+    }
+}
+
+
+/* Tablet dọc + điện thoại lớn (<= 768px) */
+
+@media (max-width: 768px) {
+    .menu {
+        padding: 8px 0;
+    }
+    .menu a {
+        font-size: 13px;
+    }
+    .menu i {
+        font-size: 20px;
+    }
+}
+
+
+/* Điện thoại nhỏ (<= 480px) */
+
+@media (max-width: 480px) {
+    .menu {
+        padding: 6px 0;
+    }
+    .menu a {
+        font-size: 11px;
+    }
+    .menu i {
+        font-size: 22px;
+    }
+    /* Ẩn chữ – chỉ giữ icon */
+    .menu a span {
+        display: none;
+    }
+}

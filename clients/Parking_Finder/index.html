@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tìm Bãi Xe - Parking Smart</title>
+    <link rel="stylesheet" href="../assets/css/design-system.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/parking_finder.css">
+
+</head>
+
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <img src="../assets/img/logo.jpg" alt="HULA" style="height:80px; border-radius:8px; margin-right:8px;">
+        </div>
+        <ul class="navbar-nav">
+            <li><a href="../main/index.html"><i class="fas fa-home"></i>Trang Chủ</a></li>
+            <li><a href="#"><i class="fas fa-map-marker-alt"></i>Tìm Bãi</a></li>
+            <li><a href="#"><i class="fas fa-bell"></i>Thông Báo</a></li>
+            <li><a href="../../clients/auth/login/index.html"><i class="fas fa-sign-out-alt"></i>Đăng Xuất</a></li>
+        </ul>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="container-full">
+        <!-- FILTER SECTION -->
+        <div class="filter-section">
+            <h2 style="margin-bottom: 1.5rem;">🔍 Tìm Bãi Xe</h2>
+
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label>Tên hoặc Địa Chỉ</label>
+                    <input type="text" id="searchInput" placeholder="Nhập tên bãi xe...">
+                </div>
+                <div class="filter-group">
+                    <label>Khoảng Cách</label>
+                    <select id="distance">
+                        <option>Tất Cả</option>
+                        <option>Trong 1 km</option>
+                        <option>Trong 5 km</option>
+                        <option>Trong 10 km</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Giá (VNĐ/giờ)</label>
+                    <select id="priceRange">
+                        <option>Tất Cả Mức Giá</option>
+                        <option>Dưới 10.000</option>
+                        <option>10.000 - 20.000</option>
+                        <option>20.000 - 50.000</option>
+                        <option>Trên 50.000</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Loại Bãi</label>
+                    <select id="lotType">
+                        <option>Tất Cả Loại</option>
+                        <option>Bãi Trên Mặt</option>
+                        <option>Bãi Ngầm</option>
+                        <option>Bãi Cao Tầng</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="filter-buttons">
+                <button class="btn-search" onclick="applyFilters()">Tìm Kiếm</button>
+                <button class="btn-reset" onclick="resetFilters()">Làm Mới</button>
+            </div>
+        </div>
+
+        <!-- RESULTS -->
+        <div class="results-header">
+            <div class="results-count">
+                📍 Tìm thấy <strong>12</strong> bãi xe
+            </div>
+            <div class="view-toggle">
+                <button class="view-btn active" onclick="toggleView(this, 'grid')">Grid</button>
+                <button class="view-btn" onclick="toggleView(this, 'list')">Danh Sách</button>
+            </div>
+        </div>
+
+        <!-- PARKING LOTS GRID -->
+        <div class="parking-grid" id="parkingGrid">
+            <!-- LOT 1 -->
+            <div class="lot-card" data-id="1">
+                <div class="lot-image">🅿️</div>
+                <div class="lot-content">
+                    <div class="lot-header">
+                        <span class="lot-name">Bãi Trung Tâm Sài Gòn</span>
+                        <div class="lot-rating">★★★★☆</div>
+                    </div>
+                    <div class="lot-location">📍 123 Lê Lợi, Quận 1 (0.5 km)</div>
+
+                    <div class="lot-stats">
+                        <div class="stat-item">
+                            <div class="stat-label">Còn Trống</div>
+                            <div class="stat-value">45</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Tổng Chỗ</div>
+                            <div class="stat-value">200</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Tỉ Lệ</div>
+                            <div class="stat-value">22%</div>
+                        </div>
+                    </div>
+
+                    <div class="lot-amenities">
+                        <span class="amenity">Camera 24/7</span>
+                        <span class="amenity">An Toàn</span>
+                        <span class="amenity">Sạc Điện</span>
+                    </div>
+
+                    <div class="lot-price">
+                        <span class="price-text">Giá:</span>
+                        <span class="price-value">15.000/giờ</span>
+                    </div>
+
+                    <div class="lot-actions">
+                        <button class="btn-small btn-primary-small" onclick="viewDetails(1)">Chi Tiết</button>
+                        <button class="btn-small btn-primary-small" onclick="bookParking(1)">Đặt Chỗ</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LOT 2 -->
+            <div class="lot-card" data-id="2">
+                <div class="lot-image">🅿️</div>
+                <div class="lot-content">
+                    <div class="lot-header">
+                        <span class="lot-name">Bãi Bệnh Viện 115</span>
+                        <div class="lot-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="lot-location">
+                        <i class="fas fa-map-marker-alt"></i> 527 Sư Vạn Hạnh, Q.10 (1.2 km)
+                    </div>
+
+                    <div class="lot-stats">
+                        <div class="stat-item">
+                            <div class="stat-label">Còn Trống</div>
+                            <div class="stat-value">85</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Tổng Chỗ</div>
+                            <div class="stat-value">300</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Tỉ Lệ</div>
+                            <div class="stat-value">28%</div>
+                        </div>
+                    </div>
+
+                    <div class="lot-amenities">
+                        <span class="amenity"><i class="fas fa-wheelchair"></i> Tiếp Cận</span>
+                        <span class="amenity"><i class="fas fa-shield-alt"></i> An Toàn</span>
+                    </div>
+
+                    <div class="lot-price">
+                        <span class="price-text">Giá:</span>
+                        <span class="price-value">10.000/giờ</span>
+                    </div>
+
+                    <div class="lot-actions">
+                        <button class="btn-small btn-primary-small" onclick="viewDetails(2)">
+                            <i class="fas fa-info-circle"></i> Chi Tiết
+                        </button>
+                        <button class="btn-small btn-primary-small" onclick="bookParking(2)">
+                            <i class="fas fa-calendar-check"></i> Đặt Chỗ
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LOT 3 -->
+            <div class="lot-card" data-id="3">
+                <div class="lot-image">🅿️</div>
+                <div class="lot-content">
+                    <div class="lot-header">
+                        <span class="lot-name">Bãi Trường Chinh</span>
+                        <div class="lot-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="lot-location">
+                        <i class="fas fa-map-marker-alt"></i> 89 Trương Chinh, Tân Bình (0.8 km)
+                    </div>
+
+                    <div class="lot-stats">
+                        <div class="stat-item">
+                            <div class="stat-label">Còn Trống</div>
+                            <div class="stat-value">120</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Tổng Chỗ</div>
+                            <div class="stat-value">500</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Tỉ Lệ</div>
+                            <div class="stat-value">24%</div>
+                        </div>
+                    </div>
+
+                    <div class="lot-amenities">
+                        <span class="amenity"><i class="fas fa-cctv"></i> Camera</span>
+                        <span class="amenity"><i class="fas fa-charging-station"></i> Sạc Điện</span>
+                        <span class="amenity"><i class="fas fa-car-side"></i> Rửa Xe</span>
+                    </div>
+
+                    <div class="lot-price">
+                        <span class="price-text">Giá:</span>
+                        <span class="price-value">12.000/giờ</span>
+                    </div>
+
+                    <div class="lot-actions">
+                        <button class="btn-small btn-primary-small" onclick="viewDetails(3)">
+                            <i class="fas fa-info-circle"></i> Chi Tiết
+                        </button>
+                        <button class="btn-small btn-primary-small" onclick="bookParking(3)">
+                            <i class="fas fa-calendar-check"></i> Đặt Chỗ
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LOT 4 -->
+            <div class="lot-card" data-id="4">
+                <div class="lot-image">🅿️</div>
+                <div class="lot-content">
+                    <div class="lot-header">
+                        <span class="lot-name">Bãi Nguyễn Văn Cừ</span>
+                        <div class="lot-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="lot-location">
+                        <i class="fas fa-map-marker-alt"></i> 45 Nguyễn Văn Cừ, Q.5 (1.5 km)
+                    </div>
+
+                    <div class="lot-stats">
+                        <div class="stat-item">
+                            <div class="stat-label">Còn Trống</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Tổng Chỗ</div>
+                            <div class="stat-value">120</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Tỉ Lệ</div>
+                            <div class="stat-value">0%</div>
+                        </div>
+                    </div>
+
+                    <div class="lot-amenities">
+                        <span class="amenity" style="background: #ffe7e7; color: var(--danger);">
+                            <i class="fas fa-exclamation-circle"></i> Hết Chỗ
+                        </span>
+                    </div>
+
+                    <div class="lot-price">
+                        <span class="price-text">Giá:</span>
+                        <span class="price-value">8.000/giờ</span>
+                    </div>
+
+                    <div class="lot-actions">
+                        <button class="btn-small btn-primary-small" onclick="viewDetails(4)">
+                            <i class="fas fa-info-circle"></i> Chi Tiết
+                        </button>
+                        <button class="btn-small btn-primary-small" disabled style="opacity: 0.5;">
+                            <i class="fas fa-calendar-check"></i> Hết Chỗ
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lot-card" data-id="3">
+                <div class="lot-image">🅿️</div>
+                <div class="lot-content">
+                    <div class="lot-header">
+                        <span class="lot-name">Bãi Trường Chinh</span>
+                        <div class="lot-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="lot-location">
+                        <i class="fas fa-map-marker-alt"></i> 89 Trương Chinh, Tân Bình (0.8 km)
+                    </div>
+
+                    <div class="lot-stats">
+                        <div class="stat-item">
+                            <div class="stat-label">Còn Trống</div>
+                            <div class="stat-value">120</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Tổng Chỗ</div>
+                            <div class="stat-value">500</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Tỉ Lệ</div>
+                            <div class="stat-value">24%</div>
+                        </div>
+                    </div>
+
+                    <div class="lot-amenities">
+                        <span class="amenity"><i class="fas fa-cctv"></i> Camera</span>
+                        <span class="amenity"><i class="fas fa-charging-station"></i> Sạc Điện</span>
+                        <span class="amenity"><i class="fas fa-car-side"></i> Rửa Xe</span>
+                    </div>
+
+                    <div class="lot-price">
+                        <span class="price-text">Giá:</span>
+                        <span class="price-value">12.000/giờ</span>
+                    </div>
+
+                    <div class="lot-actions">
+                        <button class="btn-small btn-primary-small" onclick="viewDetails(3)">
+                            <i class="fas fa-info-circle"></i> Chi Tiết
+                        </button>
+                        <button class="btn-small btn-primary-small" onclick="bookParking(3)">
+                            <i class="fas fa-calendar-check"></i> Đặt Chỗ
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lot-card" data-id="3">
+                <div class="lot-image">🅿️</div>
+                <div class="lot-content">
+                    <div class="lot-header">
+                        <span class="lot-name">Bãi Trường Chinh</span>
+                        <div class="lot-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="lot-location">
+                        <i class="fas fa-map-marker-alt"></i> 89 Trương Chinh, Tân Bình (0.8 km)
+                    </div>
+
+                    <div class="lot-stats">
+                        <div class="stat-item">
+                            <div class="stat-label">Còn Trống</div>
+                            <div class="stat-value">120</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Tổng Chỗ</div>
+                            <div class="stat-value">500</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Tỉ Lệ</div>
+                            <div class="stat-value">24%</div>
+                        </div>
+                    </div>
+
+                    <div class="lot-amenities">
+                        <span class="amenity"><i class="fas fa-cctv"></i> Camera</span>
+                        <span class="amenity"><i class="fas fa-charging-station"></i> Sạc Điện</span>
+                        <span class="amenity"><i class="fas fa-car-side"></i> Rửa Xe</span>
+                    </div>
+
+                    <div class="lot-price">
+                        <span class="price-text">Giá:</span>
+                        <span class="price-value">12.000/giờ</span>
+                    </div>
+
+                    <div class="lot-actions">
+                        <button class="btn-small btn-primary-small" onclick="viewDetails(3)">
+                            <i class="fas fa-info-circle"></i> Chi Tiết
+                        </button>
+                        <button class="btn-small btn-primary-small" onclick="bookParking(3)">
+                            <i class="fas fa-calendar-check"></i> Đặt Chỗ
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lot-card" data-id="3">
+                <div class="lot-image">🅿️</div>
+                <div class="lot-content">
+                    <div class="lot-header">
+                        <span class="lot-name">Bãi Trường Chinh</span>
+                        <div class="lot-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="lot-location">
+                        <i class="fas fa-map-marker-alt"></i> 89 Trương Chinh, Tân Bình (0.8 km)
+                    </div>
+
+                    <div class="lot-stats">
+                        <div class="stat-item">
+                            <div class="stat-label">Còn Trống</div>
+                            <div class="stat-value">120</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Tổng Chỗ</div>
+                            <div class="stat-value">500</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Tỉ Lệ</div>
+                            <div class="stat-value">24%</div>
+                        </div>
+                    </div>
+
+                    <div class="lot-amenities">
+                        <span class="amenity"><i class="fas fa-cctv"></i> Camera</span>
+                        <span class="amenity"><i class="fas fa-charging-station"></i> Sạc Điện</span>
+                        <span class="amenity"><i class="fas fa-car-side"></i> Rửa Xe</span>
+                    </div>
+
+                    <div class="lot-price">
+                        <span class="price-text">Giá:</span>
+                        <span class="price-value">12.000/giờ</span>
+                    </div>
+
+                    <div class="lot-actions">
+                        <button class="btn-small btn-primary-small" onclick="viewDetails(3)">
+                            <i class="fas fa-info-circle"></i> Chi Tiết
+                        </button>
+                        <button class="btn-small btn-primary-small" onclick="bookParking(3)">
+                            <i class="fas fa-calendar-check"></i> Đặt Chỗ
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lot-card" data-id="3">
+                <div class="lot-image">🅿️</div>
+                <div class="lot-content">
+                    <div class="lot-header">
+                        <span class="lot-name">Bãi Trường Chinh</span>
+                        <div class="lot-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="lot-location">
+                        <i class="fas fa-map-marker-alt"></i> 89 Trương Chinh, Tân Bình (0.8 km)
+                    </div>
+
+                    <div class="lot-stats">
+                        <div class="stat-item">
+                            <div class="stat-label">Còn Trống</div>
+                            <div class="stat-value">120</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Tổng Chỗ</div>
+                            <div class="stat-value">500</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Tỉ Lệ</div>
+                            <div class="stat-value">24%</div>
+                        </div>
+                    </div>
+
+                    <div class="lot-amenities">
+                        <span class="amenity"><i class="fas fa-cctv"></i> Camera</span>
+                        <span class="amenity"><i class="fas fa-charging-station"></i> Sạc Điện</span>
+                        <span class="amenity"><i class="fas fa-car-side"></i> Rửa Xe</span>
+                    </div>
+
+                    <div class="lot-price">
+                        <span class="price-text">Giá:</span>
+                        <span class="price-value">12.000/giờ</span>
+                    </div>
+
+                    <div class="lot-actions">
+                        <button class="btn-small btn-primary-small" onclick="viewDetails(3)">
+                            <i class="fas fa-info-circle"></i> Chi Tiết
+                        </button>
+                        <button class="btn-small btn-primary-small" onclick="bookParking(3)">
+                            <i class="fas fa-calendar-check"></i> Đặt Chỗ
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="../assets/js/shared.js"></script>
+    <script src="../js/parking_finder.js"></script>
+</body>
+
+</html>

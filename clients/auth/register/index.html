@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Ký - Parking Smart</title>
+    <link rel="stylesheet" href="../../assets/css/design-system.css">
+    <link rel="stylesheet" href="../../css/register.css">
+</head>
+
+<body>
+
+    <div class="register-wrapper">
+        <div class="register-container">
+            <div class="register-header">
+                <img src="../../assets/img/logo.jpg" alt="HULA Logo" class="register-logo-img">
+                <h1>Tạo Tài Khoản</h1>
+                <p>Tham gia Parking Smart ngay</p>
+            </div>
+
+            <div class="register-body">
+                <form id="registerForm">
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label class="form-label">Họ và Tên</label>
+                            <input type="text" name="full_name" class="form-control" placeholder="Nguyễn Văn A" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Tên Đăng Nhập</label>
+                            <input type="text" name="username" class="form-control" placeholder="username" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Số Điện Thoại</label>
+                            <input type="tel" name="phone" class="form-control" placeholder="0912345678" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" name="email" class="form-control" placeholder="example@email.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label class="form-label">Mật Khẩu</label>
+                            <input type="password" name="password" id="password" class="form-control" placeholder="Ít nhất 6 ký tự" required>
+                            <div class="password-strength" id="passwordStrength">
+                                <div class="strength-bar"></div>
+                                <div class="strength-bar"></div>
+                                <div class="strength-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label class="form-label">Xác Nhận Mật Khẩu</label>
+                            <input type="password" name="password_confirm" id="passwordConfirm" class="form-control" placeholder="Nhập lại mật khẩu" required>
+                        </div>
+                    </div>
+
+                    <div class="terms">
+                        <p>
+                            Bằng cách đăng ký, bạn đồng ý với
+                            <a href="#">Điều khoản dịch vụ</a> và
+                            <a href="#">Chính sách bảo mật</a>
+                        </p>
+                    </div>
+
+                    <button type="submit" class="btn-register">Tạo Tài Khoản</button>
+                </form>
+            </div>
+
+            <div class="register-footer">
+                Đã có tài khoản?
+                <a href="../login/index.html">Đăng nhập</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../assets/js/shared.js"></script>
+    <script src="../../js/register.js"></script>
+</body>
+
+</html>
